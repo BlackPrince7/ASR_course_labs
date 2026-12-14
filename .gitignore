@@ -1,0 +1,19 @@
+# Generated laboratory data
+lab_01_ru/data/wav/
+lab_01_ru/outputs/
+
+# Virtual environments
+.venv*/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+
+.env
