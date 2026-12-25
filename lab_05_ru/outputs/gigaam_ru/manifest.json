@@ -1,0 +1,14 @@
+{
+  "model_name": "gigaam",
+  "model_id": "ai-sage/GigaAM-v4",
+  "language": "ru",
+  "dataset_fingerprint": "1fd7fbe84bda92f9a2ed52630e7024aa9643a7cecdd55344d6995d9c8143bae0",
+  "normalizer_version": "1",
+  "decoding": {
+    "revision": "rnnt",
+    "language": "ru"
+  },
+  "model_revision": "rnnt",
+  "device": "cuda",
+  "precision": "float16"
+}

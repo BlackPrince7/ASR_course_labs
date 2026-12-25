@@ -1,29 +1,35 @@
-# Лабораторная работа 05 — сравнение многоязычных ASR с открытым исходным кодом
+# Лабораторная № 5. Сравнение систем ASR
 
-## Среды выполнения
+## Запуск в Windows и VS Code
 
-GigaAM 0.1 требует PyTorch 2.5.1 и Transformers 4.x, а Nemotron 3.5 — Transformers 5.13 или новее. Эти зависимости несовместимы, поэтому Nemotron нужно запускать в отдельной среде. Whisper отлично запускается в окружении, подготавливаемом для GigaAM:
+1. Распакуй архив в отдельную папку. Нужны 64-битный Python 3.12 с командой `py`, FFmpeg в PATH, расширения Python и Jupyter для VS Code. По умолчанию выбрана CUDA. Для CPU поменяй `DEVICE` на `"cpu"`. Файлы требований в обоих случаях ставят сборки PyTorch cu124.
+2. Открой в VS Code папку, где лежат `lab_05.ipynb` и `setup.cmd`. В терминале PowerShell выполни `.\setup.cmd`. Скрипт создаст две среды Python в этой папке. Он не скачивает веса моделей. Если обе среды уже созданы со всеми зависимостями, этот шаг можно пропустить.
+3. Открой ноутбук и выбери ядро `.venv-giga-whisper\Scripts\python.exe`. Если ядро не появилось, укажи путь к интерпретатору вручную. Первая проверка **Run All** с исходными настройками проверяет конфигурацию и функцию WER.
+4. Прочитай условия моделей по ссылкам в ноутбуке. При согласии и доверии к коду GigaAM установи `ACCEPT_TERMS_AND_RUN = True` и выполни **Run All**. За один запуск работает одна модель. Для Nemotron переключать ядро вручную не нужно.
+5. Сохрани результаты и верни флаг в `False`. Прослушай по пять записей на каждом языке и заполни две таблицы наблюдений в разделе 5. Сохрани ноутбук вместе с выводами.
 
-```bash
-python3.12 -m venv .venv-nemotron
-source .venv-nemotron/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements_nemotron.txt
-python scripts/run_lab_05.py run --model nemotron --language ru --device cpu --precision float32 --output-dir outputs/nemotron_ru --allow-download --acknowledge-model-terms
-```
+## Подготовка сред вручную в Linux
 
 ```bash
 python3.12 -m venv .venv-giga-whisper
-source ..venv-giga-whisper/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements_giga_and_whisper.txt
+.venv-giga-whisper/bin/python -m pip install --upgrade pip
+.venv-giga-whisper/bin/python -m pip install -r requirements_giga_and_whisper.txt ipykernel psutil
+python3.12 -m venv .venv-nemotron
+.venv-nemotron/bin/python -m pip install --upgrade pip
+.venv-nemotron/bin/python -m pip install -r requirements_nemotron.txt
 ```
 
-```bash
-python3 scripts/run_lab_05.py preflight --language ru
-python3 scripts/run_lab_05.py run --model whisper --language ru --output-dir outputs/whisper_ru --allow-download --acknowledge-model-terms
-python3 scripts/run_lab_05.py run --model gigaam --language ru --output-dir outputs/whisper_ru --allow-download --acknowledge-model-terms
-python3 scripts/run_lab_05.py report --language ru --run-dir outputs/whisper_ru --run-dir outputs/nemotron_ru --run-dir outputs/gigaam_ru --output-dir outputs/tables
-```
+## Результаты и возобновление
 
-Запустите каждую пару «модель—язык», затем используйте `report`, чтобы собрать из манифестов и JSONL обязательные таблицы в Markdown и CSV. Не добавляйте в Git `outputs/`, каталоги кэша, наборы данных и веса моделей.
+- В `outputs/<модель>_<язык>/` лежат исходный манифест, предсказания и созданный ноутбуком `predictions_metrics.jsonl`. Каждая строка нового файла содержит все исходные поля и `wer` в долях.
+- Общие таблицы в Markdown и CSV формируются в `outputs/tables/` после проверки трёх запусков на языке. В каталоге одной модели отчёт показывает только её строку.
+- В `outputs/fleurs/` сохраняются две полные выборки test в исходном порядке. Повторный запуск с теми же настройками продолжит распознавание с первой незаписанной строки. После смены настроек сохрани старые результаты отдельно и запусти эксперимент в чистой папке. Не смешивай старые манифесты с новым кэшем.
+- Не добавляй в Git папки окружений, результаты, тестовые аудиозаписи и веса моделей.
+
+## Что изменено в этой копии
+
+Расчёт WER по отдельным записям, выбор пяти ошибок, сравнение моделей, проигрывание аудио и сводка находятся в ноутбуке. Функции нормализации, корпусного подсчёта и построения таблиц, скрипт запуска и три адаптера сохранены в исходном виде.
+
+В файлах зависимостей первой среды закреплены GigaAM 0.1.0 и NumPy 1.26.4 для совместимости с ONNX Runtime 1.17.3. В среду Nemotron добавлена librosa для извлечения признаков. В benchmark/dataset.py добавлен локальный кэш тестовых записей с проверкой контрольных сумм. В benchmark/runner.py продолжение проверяет сохранённые строки по порядку, чтобы не пропустить повторяющиеся ID.
+
+Условия эксперимента приведены в LAB_05_DESCRIPTION.md. В коротком шаблоне отчёта упомянуты два ID на язык, в полном задании требуется пять. В ноутбуке использовано полное задание.

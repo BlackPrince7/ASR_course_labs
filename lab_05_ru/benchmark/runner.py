@@ -42,13 +42,17 @@ def run_benchmark(adapter, items: Iterable[AudioItem], dataset_fingerprint: str,
         save_descriptor(manifest, descriptor)
     predictions_path = output_dir / "predictions.jsonl"
     predictions = _load_predictions(predictions_path)
-    finished = {record.item_id for record in predictions}
-    if any(item.item_id not in finished for item in items):
+    # Продолжаем с первой незаписанной строки. Один ID может встретиться несколько раз.
+    if len(predictions) > len(items):
+        raise ValueError("В файле больше предсказаний, чем записей в test.")
+    for record, item in zip(predictions, items):
+        if (record.item_id, record.reference, record.audio_seconds) != (item.item_id, item.reference, item.audio_seconds):
+            raise ValueError("Сохранённые предсказания не совпадают с началом test.")
+    remaining = items[len(predictions):]
+    if remaining:
         getattr(adapter, "prepare", lambda: None)()
     with predictions_path.open("a", encoding="utf-8") as handle:
-        for item in items:
-            if item.item_id in finished:
-                continue
+        for item in remaining:
             record = adapter.transcribe(item)
             handle.write(json.dumps(record.to_dict(), ensure_ascii=False) + "\n")
             handle.flush()

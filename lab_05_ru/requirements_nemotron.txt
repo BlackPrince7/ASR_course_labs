@@ -7,3 +7,5 @@ numpy>=2.0
 datasets==5.2.0
 transformers>=5.13.0
 soundfile
+# Для извлечения признаков в Transformers 5.13
+librosa>=0.11

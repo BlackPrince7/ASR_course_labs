@@ -1,19 +1,73 @@
-# Generated laboratory data
-lab_01_ru/data/wav/
-lab_01_ru/outputs/
-
+# =========================
 # Virtual environments
+# =========================
 .venv*/
 venv/
+venv-*/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Jupyter checkpoints
+# Jupyter
 .ipynb_checkpoints/
 
-# IDE
-.vscode/
+# =========================
+# Generated laboratory data
+# =========================
+/lab_01_ru/data/wav/
+/lab_0[1-4]_ru/outputs/
 
+# =========================
+# ML models and weights
+# =========================
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+model.bin
+pytorch_model*.bin
+
+# Hugging Face and caches
+.cache/
+hf_cache/
+huggingface_cache/
+
+# Training artifacts
+checkpoints/
+wandb/
+runs/
+*.log
+
+# =========================
+# IDE and OS
+# =========================
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# ASR datasets
+/lab_05_ru/outputs/fleurs/
+*.audio
+*.arrow
+*.parquet
+*.tar.gz
+*.tar
+*.zip
+
+# Downloaded models and datasets
+hf_cache/
+model_cache/
+dataset_cache/
+.cache/

@@ -1,0 +1,14 @@
+{
+  "model_name": "nemotron",
+  "model_id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "language": "en",
+  "dataset_fingerprint": "13c32e85b0afe6c2d0ec10ebabbb3824de3dcb196aed638c593eaffd7907cbb8",
+  "normalizer_version": "1",
+  "decoding": {
+    "target_lang": "en-US",
+    "mode": "offline"
+  },
+  "model_revision": null,
+  "device": "cuda",
+  "precision": "float32"
+}
